@@ -6,6 +6,7 @@ import pytest
 from scipy.optimize import minimize
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+from quantile_ranges import RANGES, minimize_range, width
 from risk_measures import MEASURES, NORMAL_VALUE, a_m, optimize, order_weights, risk, risk_and_gradient, t_m
 
 
@@ -74,3 +75,12 @@ def test_budget_is_respected(measure, panel):
     w, ok = optimize(measure, panel, budget, cap=0.4)
     assert ok and w.sum() <= 1 + 1e-9
     assert risk_and_gradient(measure, panel, w)[0] <= budget * (1 + 1e-5)
+
+
+@pytest.mark.parametrize("tail", RANGES.values())
+def test_range_never_exceeds_that_of_the_starting_portfolios(tail, panel):
+    starts = [np.ones(8) / 8, optimize("vol", panel, cap=0.4)[0]]
+    w, values = minimize_range(panel, tail, 0.4, starts)
+    assert w.sum() == pytest.approx(1) and w.max() <= 0.4 + 1e-9
+    assert width(panel @ w, tail) == pytest.approx(min(values))
+    assert min(values) <= min(width(panel @ s, tail) for s in starts) * (1 + 1e-9)

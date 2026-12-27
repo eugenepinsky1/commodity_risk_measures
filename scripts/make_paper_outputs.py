@@ -205,6 +205,17 @@ def other_tables():
     return fig, "simulation"
 
 
+def quantile_table():
+    q = pd.read_csv(ROOT / "results/futures_quantile_ranges.csv").set_index("measure")
+    columns = ["mad", "lscale", "iqr", "range90", "range95"]
+    rows = []
+    for label, c, d in ((r"Volatility (\%)", "volatility_pct", 1), (r"Worst-1\% loss (\%)", "worst_loss_pct", 1), ("Sharpe ratio", "sharpe", 3)):
+        rows += [[label] + [num(q.loc[m, c], d) for m in columns],
+                 [""] + [f"[{num(q.loc[m, c + '_low'], d)}, {num(q.loc[m, c + '_high'], d)}]" for m in columns]]
+    rows += [r"\midrule", ["Turnover per year"] + [num(q.loc[m, "turnover"], 2) for m in columns]]
+    table("quantile", rows)
+
+
 def main(style=None, check=None):
     if style:
         style()
@@ -222,6 +233,7 @@ def main(style=None, check=None):
             check(fig, str(path))
         plt.close(fig)
     bootstrap_tables()
+    quantile_table()
     (OUT / "numbers.txt").write_text("\n".join(notes) + "\n")
 
 

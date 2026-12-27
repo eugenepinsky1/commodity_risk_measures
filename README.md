@@ -23,6 +23,7 @@ pytest                                        # no data needed
 python scripts/simulate_tails.py              # no data needed
 python scripts/run_backtests.py futures       # also: commodity_etfs, sectors, futures_cap15, futures_nocap
 python scripts/reality_check.py futures
+python scripts/quantile_ranges.py              # interquartile, 90% and 95% ranges (futures)
 python scripts/make_paper_outputs.py           # tables and figures, written to paper/
 ```
 
@@ -46,10 +47,12 @@ The backtests need price files that are not included. See [data/README.md](data/
 
 ```
 src/risk_measures.py       measures and solver
+src/quantile_ranges.py     local search for minimum quantile ranges
 src/backtest.py            weights, holdings, costs, performance
 src/datasets.py            the three panels
 scripts/run_backtests.py   results/<panel>_performance.csv and _weight_distance.csv
 scripts/reality_check.py   White's Reality Check against the volatility portfolio
+scripts/quantile_ranges.py results/futures_quantile_ranges.csv, against the volatility portfolio
 scripts/make_paper_outputs.py  LaTeX tables and PDF figures
 scripts/simulate_tails.py  how different tails must be before the measure matters
 tests/                     definitions, convexity, and solver checks
@@ -60,6 +63,7 @@ results/                   output of the scripts
 
 ## Known limits
 
+- Quantile ranges are not convex, so those portfolios are local optima, the best found from six starting points.
 - One of the 16,200 futures optimizations stops at the iteration limit slightly above the tolerance.
 - The copper ETF (CPER) is excluded because the source file has an apparent bad price in December 2014.
 
