@@ -1,6 +1,6 @@
 # Why the Risk Measure Hardly Matters
 
-Code for the working paper *Why the Risk Measure Hardly Matters: Volatility, Median MAD, and L-Moments in Commodity Futures Portfolios* by Eugene Pinsky.
+Code for the working paper *Why the Risk Measure Hardly Matters: Volatility, MAD, and L-Moments in Commodity Futures Portfolios* by Eugene Pinsky.
 
 We build long-only portfolios that differ only in how risk is measured, and compare them out of sample across estimation windows and rebalancing schedules.
 

@@ -1,4 +1,4 @@
 group,configurations,mean_difference,ci_low,ci_high,largest,smallest,p_reality_check
 L-moments,64,-0.0034,-0.0108,0.0036,0.0179,-0.0368,0.6987
-median MAD,64,-0.0034,-0.0192,0.0116,0.0573,-0.0594,0.4543
+MAD,64,-0.0034,-0.0192,0.0116,0.0573,-0.0594,0.4543
 all,160,-0.0145,-0.0246,-0.0049,0.0943,-0.1409,0.752

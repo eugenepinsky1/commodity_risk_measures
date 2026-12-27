@@ -168,7 +168,7 @@ def bootstrap_tables(draws=5000):
 
 def other_tables():
     rc = pd.read_csv(ROOT / "results/futures_reality_check.csv")
-    label = {"L-moments": r"L-moments ($\lambda_2$, $\lambda_2+\theta\lambda_4$)", "median MAD": r"Median MAD ($H$, $H(1+T_M)$)", "all": "All five measures"}
+    label = {"L-moments": r"L-moments ($\lambda_2$, $\lambda_2+\theta\lambda_4$)", "MAD": r"MAD ($H$, $H(1+T_M)$)", "all": "All five measures"}
     table("reality_check", [[label[r.group], str(r.configurations), num(r.mean_difference, 4), f"[{num(r.ci_low, 3)}, {num(r.ci_high, 3)}]",
                              num(r.smallest, 3), num(r.largest, 3), num(r.p_reality_check, 2)] for r in rc.itertuples()])
     rows = []

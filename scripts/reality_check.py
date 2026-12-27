@@ -14,7 +14,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_backtests import PANELS, ROOT, SCHEDULES, WINDOWS, MEASURES, compute_weights, first_starts, staggered
 
-GROUPS = {"L-moments": ["lscale", "lscale_tail"], "median MAD": ["mad", "mad_tail"], "all": MEASURES[1:]}
+GROUPS = {"L-moments": ["lscale", "lscale_tail"], "MAD": ["mad", "mad_tail"], "all": MEASURES[1:]}
 
 
 def bootstrap_counts(n, draws, mean_block, seed):
