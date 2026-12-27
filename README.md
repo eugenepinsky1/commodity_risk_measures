@@ -1,6 +1,6 @@
-# Does the Risk Measure Matter?
+# Why the Risk Measure Hardly Matters
 
-Code for the working paper *Does the Risk Measure Matter? Volatility, Median MAD and L-Moments in Commodity Futures Portfolios*.
+Code for the working paper *Why the Risk Measure Hardly Matters: Volatility, Median MAD, and L-Moments in Commodity Futures Portfolios* by Eugene Pinsky.
 
 We build long-only portfolios that differ only in how risk is measured, and compare them out of sample across estimation windows and rebalancing schedules.
 
@@ -21,8 +21,9 @@ All six are convex in the portfolio weights, so each portfolio is solved to a re
 pip install -r requirements.txt
 pytest                                        # no data needed
 python scripts/simulate_tails.py              # no data needed
-python scripts/run_backtests.py futures       # also: commodity_etfs, sectors
+python scripts/run_backtests.py futures       # also: commodity_etfs, sectors, futures_cap15, futures_nocap
 python scripts/reality_check.py futures
+python scripts/make_paper_outputs.py           # tables and figures, written to paper/
 ```
 
 The backtests need price files that are not included. See [data/README.md](data/README.md).
@@ -49,6 +50,7 @@ src/backtest.py            weights, holdings, costs, performance
 src/datasets.py            the three panels
 scripts/run_backtests.py   results/<panel>_performance.csv and _weight_distance.csv
 scripts/reality_check.py   White's Reality Check against the volatility portfolio
+scripts/make_paper_outputs.py  LaTeX tables and PDF figures
 scripts/simulate_tails.py  how different tails must be before the measure matters
 tests/                     definitions, convexity, and solver checks
 results/                   output of the scripts
@@ -60,3 +62,7 @@ results/                   output of the scripts
 
 - One of the 16,200 futures optimizations stops at the iteration limit slightly above the tolerance.
 - The copper ETF (CPER) is excluded because the source file has an apparent bad price in December 2014.
+
+## License
+
+The code is released under the MIT License. The data are not covered by it.

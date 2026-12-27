@@ -1,5 +1,6 @@
 """Loads the four return panels. See data/README.md for how to obtain the files."""
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -18,13 +19,13 @@ class Panel:
     start: str              # first day of the backtest is the first month start on or after this
 
 
-def futures():
+def futures(cap=0.20):
     tr = pd.read_csv(DATA / "TR_indices_top15_2006-2026.csv", index_col="Date", parse_dates=True)
     bcom = pd.read_csv(DATA / "BCOMTR_2006-2026.csv", index_col="Date", parse_dates=True)["BCOMTR"]
     r = tr.pct_change().assign(BCOM=bcom.pct_change()).loc["2006-12-01":]
     rate = pd.read_csv(DATA / "tb3ms.csv").set_index("date")["rate"]
     cash = r.index.strftime("%Y-%m").map(rate).to_numpy(dtype=float) / 100 / 252
-    return Panel(r[tr.columns], cash, r[["BCOM"]], 0.20, 5e-4, "2008-01-01")
+    return Panel(r[tr.columns], cash, r[["BCOM"]], cap, 5e-4, "2008-01-01")
 
 
 def _etf(assets, cap):
@@ -46,4 +47,5 @@ def sectors():
     return Panel(p[names], np.zeros(len(p)), p[["^GSPC"]], 0.25, 2e-4, "2000-01-01")
 
 
-PANELS = {"futures": futures, "commodity_etfs": commodity_etfs, "sectors": sectors}
+PANELS = {"futures": futures, "futures_cap15": partial(futures, 0.15), "futures_nocap": partial(futures, 1.0),
+          "commodity_etfs": commodity_etfs, "sectors": sectors}
