@@ -1,0 +1,7 @@
+measure,distance_to_own_ideal,distance_to_vol_same_sample,ideal_distance_to_vol
+vol,0.3406,0.0,0.0
+mad,0.3753,0.2136,0.0941
+mad_tail,0.3584,0.1393,0.0571
+lscale,0.3415,0.0819,0.0532
+lscale_tail,0.3496,0.0803,0.0039
+cvar,0.4831,0.3971,0.0937

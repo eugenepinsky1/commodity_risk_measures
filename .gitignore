@@ -1,0 +1,9 @@
+# licensed or third-party data stay off GitHub
+data/*
+!data/README.md
+*.xlsx
+*.pkl
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
